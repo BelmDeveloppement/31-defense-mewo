@@ -1,5 +1,5 @@
 /* © 2026 SAS BELM DEVELOPPEMENT. Tous droits réservés.
-   Questions des trois supports (Jour 1 v2, Jour 2 v1, Jour 3 v1) et étiquettes de page. Aucune clé de réponse (règles 33 et 42). */
+   Questions des trois supports (Jour 1 v3, Jour 2 v3, Jour 3 v2), rappels de cours et étiquettes de page. Aucune clé de réponse (règles 33 et 42). */
 AC.QUESTIONS = {
  "DEF31J1": {
   "titre": "Jour 1 · Flux et pare-feu",
@@ -59,7 +59,8 @@ AC.QUESTIONS = {
      "Fermer le port 80 immédiatement pour tous, car la conformité à la PSSI passe avant le suivi des mesures",
      "Rediriger les navigateurs vers 443 et donner aux capteurs une entrée dédiée, filtrée et datée",
      "Garder le port 80 ouvert à tous jusqu'au remplacement des capteurs, en journalisant davantage"
-    ]
+    ],
+    "rap": "Une exception de sécurité se définit par sa source, sa durée et son responsable. Un vieil appareil ne sait pas toujours suivre une consigne envoyée par le serveur."
    },
    {
     "num": "J1-2",
@@ -73,7 +74,8 @@ AC.QUESTIONS = {
      "La règle d'interdiction figure dans le dossier d'architecture validé"
     ],
     "multi": true,
-    "k": 2
+    "k": 2,
+    "rap": "Conçu, réalisé, prouvé : ce sont trois niveaux différents. Demandez-vous ce que chaque observation démontre vraiment."
    },
    {
     "num": "J1-3",
@@ -84,7 +86,8 @@ AC.QUESTIONS = {
      "Le serveur invente l'adresse source, il n'y a donc rien à vérifier côté réseau",
      "Une règle trop large de fw-central a laissé passer la session sans que cela se voie dans le journal",
      "La traduction d'adresses a remplacé l'origine et efface la connexion des journaux internes"
-    ]
+    ],
+    "rap": "Un point de contrôle ne journalise que ce qui le traverse."
    },
    {
     "num": "J1-4",
@@ -98,7 +101,8 @@ AC.QUESTIONS = {
      "La règle bloque les mises à jour qui passent par HTTPS"
     ],
     "multi": true,
-    "k": 2
+    "k": 2,
+    "rap": "Une règle se lit par ses critères : source, destination, service. Le suivi d'état gère le retour d'une connexion autorisée."
    },
    {
     "num": "J1-5",
@@ -112,7 +116,8 @@ AC.QUESTIONS = {
      "Chercher des traces sur la période antérieure au correctif, sur la passerelle et derrière elle"
     ],
     "multi": true,
-    "k": 2
+    "k": 2,
+    "rap": "Un correctif ferme une faille. Il ne dit rien de ce qui s'est passé avant lui."
    },
    {
     "num": "J1-6",
@@ -126,7 +131,8 @@ AC.QUESTIONS = {
      "Ajouter une traduction d'adresses entre les postes et les serveurs"
     ],
     "multi": true,
-    "k": 2
+    "k": 2,
+    "rap": "Pour chaque étape, cherchez qui ouvre la connexion et vers où."
    },
    {
     "num": "J1-7",
@@ -137,7 +143,8 @@ AC.QUESTIONS = {
      "Accepter la plage pendant un mois avec journalisation, et décider plus tard de la suite",
      "Ouvrir le port 5432 dans les deux sens, pour que la base puisse répondre aux applications",
      "Vérifier sur le serveur le port réellement écouté, puis n'ouvrir que celui-là aux deux serveurs applicatifs"
-    ]
+    ],
+    "rap": "Une demande d'ouverture décrit un besoin supposé. Comment le constater sur la machine ?"
    },
    {
     "num": "J1-8",
@@ -151,7 +158,8 @@ AC.QUESTIONS = {
      "Le serveur de collecte des journaux dans une zone d'administration isolée"
     ],
     "multi": true,
-    "k": 3
+    "k": 3,
+    "rap": "La DMZ (zone démilitarisée) reçoit ce qui doit être joint depuis Internet. Les fonctions sensibles ont leurs propres zones."
    },
    {
     "num": "J1-9",
@@ -165,7 +173,8 @@ AC.QUESTIONS = {
      "Envoyer les journaux vers un serveur dédié à l'accès restreint"
     ],
     "multi": true,
-    "k": 3
+    "k": 3,
+    "rap": "Une preuve doit être datée, protégée contre la modification et rester complète."
    },
    {
     "num": "J1-10",
@@ -176,7 +185,8 @@ AC.QUESTIONS = {
      "Héberger le portail en DMZ au site central, le site y déposant ses résultats par le lien protégé",
      "Publier le portail depuis le réseau interne du site, par une redirection de port sur la box",
      "Installer sur le site deux pare-feux de marques différentes encadrant une DMZ locale pour le portail"
-    ]
+    ],
+    "rap": "Une architecture n'est sûre que si quelqu'un peut l'exploiter tous les jours."
    },
    {
     "num": "J1-11",
@@ -188,7 +198,8 @@ AC.QUESTIONS = {
      "1, puis 2, puis 3, puis 4",
      "4, puis 2, puis 1, puis 3"
     ],
-    "code": "1  Journaux du pare-feu conservés 7 jours\n2  Base de santé joignable depuis Internet\n3  Aucune alerte sur les échecs de connexion\n4  Règles jamais revues depuis trois ans"
+    "code": "1  Journaux du pare-feu conservés 7 jours\n2  Base de santé joignable depuis Internet\n3  Aucune alerte sur les échecs de connexion\n4  Règles jamais revues depuis trois ans",
+    "rap": "Comparez pour chaque constat le dommage possible dès aujourd'hui et ce qui serait perdu en attendant."
    },
    {
     "num": "J1-12",
@@ -203,7 +214,8 @@ AC.QUESTIONS = {
     ],
     "code": "tcp ESTABLISHED 10.20.30.15:51514 -> 10.20.80.20:443\ntcp SYN_SENT    10.20.20.31:40110 -> 198.51.100.201:443\ntcp SYN_RECV    198.51.100.9:3001 -> 10.20.80.20:443\n... 4 000 lignes SYN_RECV, ports sources variés",
     "multi": true,
-    "k": 2
+    "k": 2,
+    "rap": "SYN_SENT : demande envoyée, sans réponse encore. SYN_RECV : demande reçue, ouverture non terminée."
    },
    {
     "num": "J1-13",
@@ -215,7 +227,8 @@ AC.QUESTIONS = {
      "La traduction de destination devrait avoir lieu après le filtrage, au point postrouting",
      "La règle de transit vise l'adresse publique, déjà remplacée par 10.20.80.20"
     ],
-    "code": "chain pre  { type nat hook prerouting priority dstnat;\n  iifname \"wan0\" tcp dport 443 dnat ip to 10.20.80.20 }\nchain transit { type filter hook forward priority filter; policy drop;\n  ct state established,related accept\n  iifname \"wan0\" ip daddr 203.0.113.10 tcp dport 443 accept }"
+    "code": "chain pre  { type nat hook prerouting priority dstnat;\n  iifname \"wan0\" tcp dport 443 dnat ip to 10.20.80.20 }\nchain transit { type filter hook forward priority filter; policy drop;\n  ct state established,related accept\n  iifname \"wan0\" ip daddr 203.0.113.10 tcp dport 443 accept }",
+    "rap": "Retrouvez l'ordre des points de passage d'un paquet : prerouting, routage, forward, postrouting."
    },
    {
     "num": "J1-14",
@@ -229,7 +242,8 @@ AC.QUESTIONS = {
      "Un filtre sans état sur le port 443 la détecte mieux qu'un pare-feu à états"
     ],
     "multi": true,
-    "k": 3
+    "k": 3,
+    "rap": "Sans déchiffrement, un équipement voit les adresses et les ports, pas le contenu de la requête."
    },
    {
     "num": "J1-15",
@@ -241,7 +255,8 @@ AC.QUESTIONS = {
      "La DMZ peut répondre aux patients, ce qui lui était impossible auparavant",
      "Seul le port 443 de la DMZ est concerné, comme pour la règle du dessus"
     ],
-    "code": "  ct state established,related accept\n  iifname \"wan0\"   ip daddr 10.20.80.20 tcp dport 443 accept\n+ iifname \"vlan80\" ct state new accept\n  log prefix \"REFUS \" counter drop"
+    "code": "  ct state established,related accept\n  iifname \"wan0\"   ip daddr 10.20.80.20 tcp dport 443 accept\n+ iifname \"vlan80\" ct state new accept\n  log prefix \"REFUS \" counter drop",
+    "rap": "Lisez ce que la ligne ajoutée ne précise pas."
    },
    {
     "num": "J1-16",
@@ -252,7 +267,8 @@ AC.QUESTIONS = {
      "Les autres VLAN profitent eux aussi de l'ouverture, car la règle est la première",
      "Le VLAN 10 atteint aussi le pare-feu et sa protection n'est jamais lue pour lui",
      "La journalisation de la règle finale cesse pour toutes les zones du réseau"
-    ]
+    ],
+    "rap": "Les règles sont lues de haut en bas ; la première qui correspond décide."
    },
    {
     "num": "J1-17",
@@ -267,7 +283,8 @@ AC.QUESTIONS = {
     ],
     "code": "1 accepter  VLAN 30 -> VLAN 20          tout\n2 refuser   VLAN 30 -> srv-db01         TCP 5432\n3 accepter  VLAN 30 -> srv-app01        TCP 443\n4 refuser   VLAN 40 -> VLAN 20          tout\n5 accepter  poste 10.20.40.10 -> srv-app01  TCP 443",
     "multi": true,
-    "k": 3
+    "k": 3,
+    "rap": "Pour chaque règle, cherchez plus haut une règle qui couvre déjà les mêmes paquets."
    },
    {
     "num": "J1-18",
@@ -282,7 +299,8 @@ AC.QUESTIONS = {
     ],
     "code": "A accepter Internet      -> srv-lb01     TCP 443\nB accepter Internet      -> VLAN 80      TCP 22\nC accepter VLAN 20       -> VLAN 90      tout\nD accepter srv-app01/02  -> srv-db01/02  TCP 5432\nE accepter VLAN 20       -> Internet     tout",
     "multi": true,
-    "k": 3
+    "k": 3,
+    "rap": "Pour chaque ligne : la source est-elle précise, la destination aussi, et le service est-il justifié par la matrice ?"
    },
    {
     "num": "J1-19",
@@ -296,7 +314,8 @@ AC.QUESTIONS = {
      "La remonter en tête de politique pour observer si elle reçoit enfin du trafic"
     ],
     "multi": true,
-    "k": 2
+    "k": 2,
+    "rap": "Un compteur à zéro peut avoir plusieurs causes. Lesquelles ?"
    },
    {
     "num": "J1-20",
@@ -308,7 +327,8 @@ AC.QUESTIONS = {
      "09:32 : un invité a tenté d'atteindre l'annuaire des comptes",
      "03:02 : une base a réussi à sortir vers une adresse externe"
     ],
-    "code": "02:14 DROP   IN=wan0   SRC=198.51.100.45 DST=203.0.113.10 DPT=22\n03:02 ACCEPT IN=vlan20 SRC=10.20.20.31   DST=203.0.113.91 DPT=443\n09:31 DROP   IN=vlan40 SRC=10.20.40.77   DST=10.20.20.31  DPT=5432\n09:32 DROP   IN=vlan70 SRC=10.20.70.12   DST=10.20.20.11  DPT=445"
+    "code": "02:14 DROP   IN=wan0   SRC=198.51.100.45 DST=203.0.113.10 DPT=22\n03:02 ACCEPT IN=vlan20 SRC=10.20.20.31   DST=203.0.113.91 DPT=443\n09:31 DROP   IN=vlan40 SRC=10.20.40.77   DST=10.20.20.31  DPT=5432\n09:32 DROP   IN=vlan70 SRC=10.20.70.12   DST=10.20.20.11  DPT=445",
+    "rap": "Distinguez une tentative arrêtée d'une connexion aboutie."
    },
    {
     "num": "J1-21",
@@ -323,7 +343,8 @@ AC.QUESTIONS = {
     ],
     "code": "chain entree { type filter hook input priority filter; policy accept;\n  ct state established,related accept\n  tcp dport 22 accept\n  tcp dport 23 drop\n  drop\n  log prefix \"REFUS-FW \" }",
     "multi": true,
-    "k": 3
+    "k": 3,
+    "rap": "Regardez trois choses : la politique par défaut, la source acceptée, et l'ordre entre journal et refus."
    }
   ]
  },
@@ -384,22 +405,24 @@ AC.QUESTIONS = {
     "q": "Un administrateur ajoute la règle 3 pour fermer RDP (bureau à distance) depuis Internet. Les connexions passent toujours. Pourquoi ?",
     "o": [
      "nftables applique toujours en premier les règles « accept », puis seulement les règles « drop ».",
-     "Le port 3389 utilise surtout UDP, et une règle écrite avec « tcp dport » ne peut donc jamais arrêter ces connexions.",
      "La règle 2 accepte déjà ces paquets : la chaîne s'arrête à la première acceptation.",
+     "Le port 3389 utilise surtout UDP, et une règle écrite avec « tcp dport » ne peut donc jamais arrêter ces connexions.",
      "La politique « drop » de la chaîne annule la règle 3, qui ferait double emploi avec elle."
     ],
-    "code": "chain forward { type filter hook forward priority 0; policy drop;\n  1: ct state established,related accept\n  2: ip daddr 10.20.80.20 meta l4proto tcp accept\n  3: iifname \"wan0\" tcp dport 3389 drop\n}"
+    "code": "chain forward { type filter hook forward priority 0; policy drop;\n  1: ct state established,related accept\n  2: ip daddr 10.20.80.20 meta l4proto tcp accept\n  3: iifname \"wan0\" tcp dport 3389 drop\n}",
+    "rap": "Dans une chaîne, « accept » et « drop » sont des verdicts : que devient un paquet qui en a reçu un ?"
    },
    {
     "num": "J2-2",
     "p": 8,
     "q": "L'équipe veut savoir demain qui a tenté de joindre les bases depuis le VLAN invités. Quelle règle répond au besoin ?",
     "o": [
-     "ip saddr 10.20.70.0/24 ip daddr 10.20.20.0/24 log prefix \"INV-SRV \" drop",
      "ip saddr 10.20.70.0/24 ip daddr 10.20.20.0/24 drop log prefix \"INV-SRV \" counter",
      "ip saddr 10.20.70.0/24 ip daddr 10.20.20.0/24 counter accept",
-     "ip saddr 10.20.70.0/24 ip daddr 10.20.20.0/24 drop"
-    ]
+     "ip saddr 10.20.70.0/24 ip daddr 10.20.20.0/24 drop",
+     "ip saddr 10.20.70.0/24 ip daddr 10.20.20.0/24 log prefix \"INV-SRV \" drop"
+    ],
+    "rap": "Une règle s'exécute de gauche à droite. Un verdict termine sa lecture."
    },
    {
     "num": "J2-3",
@@ -407,11 +430,12 @@ AC.QUESTIONS = {
     "q": "Un filtre SANS état n'a que la règle ci-dessous, puis refuse tout. Le poste envoie sa demande vers le web, mais rien ne revient. Quelle correction est la plus sûre ?",
     "o": [
      "Passer la politique par défaut à « accept » en entrée, pour laisser revenir les réponses.",
+     "Ajouter un suivi d'état qui accepte les paquets « established, related ».",
      "Accepter tout ce qui vient d'Internet depuis le port source 443, quel que soit le port visé.",
-     "Ajouter une règle sortante sur le port 80, car la réponse emprunte ce port.",
-     "Ajouter un suivi d'état qui accepte les paquets « established, related »."
+     "Ajouter une règle sortante sur le port 80, car la réponse emprunte ce port."
     ],
-    "code": "chain forward { type filter hook forward priority 0; policy drop;\n  iifname \"vlan30\" oifname \"wan0\" tcp dport 443 accept\n}"
+    "code": "chain forward { type filter hook forward priority 0; policy drop;\n  iifname \"vlan30\" oifname \"wan0\" tcp dport 443 accept\n}",
+    "rap": "Le port source est choisi par l'émetteur. Le suivi d'état, lui, se souvient de la demande."
    },
    {
     "num": "J2-4",
@@ -425,18 +449,20 @@ AC.QUESTIONS = {
      "Source 192.168.1.15 (plage privée)."
     ],
     "multi": true,
-    "k": 3
+    "k": 3,
+    "rap": "Certaines adresses ne peuvent pas exister comme source sur Internet."
    },
    {
     "num": "J2-5",
     "p": 22,
     "q": "Après un durcissement, les soignants voient la page de TéléSuivi mais l'envoi d'une imagerie jointe reste bloqué. La règle ajoutée refuse tout ICMP. Quelle est l'explication la plus probable ?",
     "o": [
-     "Le suivi d'état oublie la connexion dès que le volume transféré dépasse celui de la première page affichée.",
      "Les messages ICMP signalant un paquet trop grand sont perdus : l'émetteur ne s'adapte pas.",
+     "Le suivi d'état oublie la connexion dès que le volume transféré dépasse celui de la première page affichée.",
      "Les images passent en UDP, que la règle ICMP bloque par la même occasion.",
      "Le port 443 est saturé par les images, et le pare-feu abandonne la connexion."
-    ]
+    ],
+    "rap": "MTU : taille maximale d'un paquet sur un lien. Qui prévient l'émetteur quand un paquet est trop grand ?"
    },
    {
     "num": "J2-6",
@@ -450,7 +476,8 @@ AC.QUESTIONS = {
      "L'heure, l'identité authentifiée et le volume échangé."
     ],
     "multi": true,
-    "k": 2
+    "k": 2,
+    "rap": "Avec la méthode CONNECT, le client demande un tunnel vers un nom et un port, puis chiffre."
    },
    {
     "num": "J2-7",
@@ -458,22 +485,24 @@ AC.QUESTIONS = {
     "q": "Après la mise en place du proxy inverse, les journaux de l'application ne montrent plus qu'une seule adresse source : 10.20.80.20. Que faire ?",
     "o": [
      "Supprimer le proxy inverse, qui rend désormais impossible toute enquête sur les accès.",
-     "Transmettre l'adresse cliente dans X-Forwarded-For et ne la croire que venant du proxy.",
      "Ouvrir le port 443 des serveurs d'application directement depuis Internet.",
+     "Transmettre l'adresse cliente dans X-Forwarded-For et ne la croire que venant du proxy.",
      "Faire confiance à l'en-tête X-Forwarded-For quelle que soit l'origine de la requête reçue."
-    ]
+    ],
+    "rap": "Un proxy inverse ouvre sa propre connexion vers l'application. Un en-tête peut être écrit par n'importe quel client."
    },
    {
     "num": "J2-8",
     "p": 36,
     "q": "Lisez cet extrait Squid. Un poste administratif (10.20.40.8) demande un site qui n'est dans aucune liste. Que se passe-t-il ?",
     "o": [
+     "La demande est acceptée : sans correspondance, Squid applique l'inverse de la dernière ligne.",
      "Squid refuse de démarrer, car la liste des accès n'est pas terminée par « all ».",
      "La demande est refusée : Squid, comme tout pare-feu, refuse toujours ce qui n'est pas explicitement autorisé.",
-     "La demande est refusée par la dernière ligne, qui s'applique à tout ce qui reste.",
-     "La demande est acceptée : sans correspondance, Squid applique l'inverse de la dernière ligne."
+     "La demande est refusée par la dernière ligne, qui s'applique à tout ce qui reste."
     ],
-    "code": "acl soin src 10.20.30.0/24\nacl editeur dstdomain .editeur.example\nacl bloques dstdomain .malveillant.example\nhttp_access allow soin editeur\nhttp_access deny bloques"
+    "code": "acl soin src 10.20.30.0/24\nacl editeur dstdomain .editeur.example\nacl bloques dstdomain .malveillant.example\nhttp_access allow soin editeur\nhttp_access deny bloques",
+    "rap": "Rappelez-vous ce que fait Squid quand aucune ligne http_access ne correspond."
    },
    {
     "num": "J2-9",
@@ -487,18 +516,20 @@ AC.QUESTIONS = {
     ],
     "code": "10:00:05 10.20.40.77 TCP_DENIED/403 CONNECT maj-rapide.example:443\n10:01:05 10.20.40.77 TCP_DENIED/403 CONNECT maj-rapide.example:443\n10:02:05 10.20.40.77 TCP_DENIED/403 CONNECT maj-rapide.example:443\n10:02:11 10.20.20.31 TCP_DENIED/403 CONNECT depot.partage.example:443\n10:03:40 10.20.30.10 TCP_TUNNEL/200 CONNECT labo.editeur.example:443",
     "multi": true,
-    "k": 2
+    "k": 2,
+    "rap": "Regardez la régularité des heures, puis le rôle de chaque machine."
    },
    {
     "num": "J2-10",
     "p": 45,
     "q": "Le proxy filtre, mais un programme malveillant atteint toujours Internet depuis un poste soignant. Quelle cause faut-il vérifier en premier ?",
     "o": [
-     "Une règle du pare-feu laisse le poste sortir directement, sans passer par le proxy.",
      "Le poste utilise un certificat expiré, qui désactive le filtrage de sortie.",
      "Le proxy n'inspecte pas le chiffrement, ce qui laisse le programme passer librement.",
-     "La liste de blocage du proxy est trop courte et doit être complétée avec de nouveaux noms."
-    ]
+     "La liste de blocage du proxy est trop courte et doit être complétée avec de nouveaux noms.",
+     "Une règle du pare-feu laisse le poste sortir directement, sans passer par le proxy."
+    ],
+    "rap": "Un contrôle ne vaut que si le trafic est obligé de passer par lui."
    },
    {
     "num": "J2-11",
@@ -512,7 +543,8 @@ AC.QUESTIONS = {
      "Ne rien annoncer, pour que les attaquants internes ne se méfient pas."
     ],
     "multi": true,
-    "k": 3
+    "k": 3,
+    "rap": "Déchiffrer donne accès à des données personnelles : pensez information, proportion et accès."
    },
    {
     "num": "J2-12",
@@ -523,7 +555,8 @@ AC.QUESTIONS = {
      "La politique DMARC de NOVARIA aurait dû le rejeter automatiquement à la réception.",
      "Les contrôles disent que le message vient bien de ce faux domaine, rien de plus.",
      "SPF est mal réglé chez NOVARIA et doit être durci pour bloquer les imitations."
-    ]
+    ],
+    "rap": "SPF, DKIM et DMARC répondent à la question « ce message vient-il bien de ce domaine ? »."
    },
    {
     "num": "J2-13",
@@ -531,10 +564,11 @@ AC.QUESTIONS = {
     "q": "Le laboratoire doit joindre un seul portail éditeur depuis trois serveurs. Quelle solution est la mieux adaptée ?",
     "o": [
      "Mettre en place un proxy inverse devant ces trois serveurs pour contrôler leurs sorties.",
+     "Autoriser ces trois serveurs, via le proxy, vers ce seul nom, et journaliser le reste.",
      "Autoriser dans le pare-feu l'adresse IP actuelle du portail depuis tout le réseau.",
-     "Ouvrir le port 443 sortant depuis tout le VLAN serveurs, puis surveiller les volumes.",
-     "Autoriser ces trois serveurs, via le proxy, vers ce seul nom, et journaliser le reste."
-    ]
+     "Ouvrir le port 443 sortant depuis tout le VLAN serveurs, puis surveiller les volumes."
+    ],
+    "rap": "Appliquez le moindre privilège aux deux bouts : qui sort, et vers quoi."
    },
    {
     "num": "J2-14",
@@ -548,29 +582,32 @@ AC.QUESTIONS = {
      "Le port du service interne appelé, par exemple 443."
     ],
     "multi": true,
-    "k": 2
+    "k": 2,
+    "rap": "En mode tunnel, le paquet d'origine est placé, chiffré, dans un nouveau paquet."
    },
    {
     "num": "J2-15",
     "p": 71,
     "q": "Un prestataire propose « un tunnel IPsec en AH, plus rapide ». Que répondez-vous ?",
     "o": [
-     "Refuser AH et demander ESP sans contrôle d'intégrité, afin de conserver toute la vitesse que le prestataire annonce.",
      "Refuser : avec AH les données des patients circuleraient en clair ; demander ESP avec intégrité.",
+     "Refuser AH et demander ESP sans contrôle d'intégrité, afin de conserver toute la vitesse que le prestataire annonce.",
      "Accepter en mode transport, car le mode apporte à lui seul la confidentialité attendue.",
      "Accepter : AH chiffre les données et ajoute la protection des adresses, ce qui est préférable."
-    ]
+    ],
+    "rap": "AH signifie « Authentication Header » : relisez ce que ce nom promet, et ce qu'il ne promet pas."
    },
    {
     "num": "J2-16",
     "p": 76,
     "q": "Un attaquant a enregistré des mois de trafic chiffré, puis vole la clé privée du certificat de la passerelle. Avec IKEv2 et la confidentialité persistante, que peut-il faire ?",
     "o": [
-     "Se faire passer pour la passerelle tant que le certificat n'est pas révoqué.",
      "Déchiffrer tout l'historique, car la clé du certificat chiffre les données échangées.",
      "Déchiffrer uniquement les échanges effectués avant le premier renouvellement des clés.",
-     "Rien du tout, ni aujourd'hui ni demain, puisque le tunnel utilise la confidentialité persistante."
-    ]
+     "Rien du tout, ni aujourd'hui ni demain, puisque le tunnel utilise la confidentialité persistante.",
+     "Se faire passer pour la passerelle tant que le certificat n'est pas révoqué."
+    ],
+    "rap": "Le certificat sert à prouver une identité. Les clés de session viennent d'un échange éphémère."
    },
    {
     "num": "J2-17",
@@ -581,7 +618,8 @@ AC.QUESTIONS = {
      "Un tunnel site à site entre la passerelle de son domicile et fw-central, permanent.",
      "Un accès limité à cette application, avec authentification multifacteur et journalisation.",
      "La publication directe de l'application sur Internet, protégée par un mot de passe robuste."
-    ]
+    ],
+    "rap": "Demandez-vous ce que l'utilisateur pourrait atteindre d'autre avec chaque solution."
    },
    {
     "num": "J2-18",
@@ -589,11 +627,12 @@ AC.QUESTIONS = {
     "q": "Lisez le journal du tunnel. Où chercher en premier ?",
     "o": [
      "Le certificat de fw-central, probablement expiré depuis la dernière mise à jour.",
-     "Les listes d'algorithmes proposées et acceptées par les deux passerelles.",
      "La règle de pare-feu bloquant le port UDP 500 entre les deux sites.",
+     "Les listes d'algorithmes proposées et acceptées par les deux passerelles.",
      "La liste des réseaux protégés déclarée des deux côtés du tunnel."
     ],
-    "code": "[IKE] initiating IKE_SA central[1] to 203.0.113.2\n[NET] sending packet: from 198.51.100.10[500] to 203.0.113.2[500]\n[NET] received packet: from 203.0.113.2[500] to 198.51.100.10[500]\n[ENC] parsed IKE_SA_INIT response 0 [ N(NO_PROP) ]\n[IKE] received NO_PROPOSAL_CHOSEN notify error"
+    "code": "[IKE] initiating IKE_SA central[1] to 203.0.113.2\n[NET] sending packet: from 198.51.100.10[500] to 203.0.113.2[500]\n[NET] received packet: from 203.0.113.2[500] to 198.51.100.10[500]\n[ENC] parsed IKE_SA_INIT response 0 [ N(NO_PROP) ]\n[IKE] received NO_PROPOSAL_CHOSEN notify error",
+    "rap": "Une réponse reçue prouve que le chemin fonctionne. Lisez ensuite le motif du refus."
    },
    {
     "num": "J2-19",
@@ -601,10 +640,11 @@ AC.QUESTIONS = {
     "q": "Le tunnel est « établi » (IKE SA), mais le tunnel de données est refusé avec TS_UNACCEPTABLE. Côté rt-site : 10.22.30.0/24 ↔ 10.20.20.0/24. Côté fw-central : 10.20.20.0/24 ↔ 10.22.40.0/24. Quelle correction ?",
     "o": [
      "Changer les algorithmes ESP, car ce message signale un désaccord de chiffrement.",
+     "Corriger sur fw-central le réseau distant en 10.22.30.0/24, miroir de rt-site.",
      "Élargir des deux côtés à 10.0.0.0/8, pour que toute combinaison soit acceptée.",
-     "Redémarrer les deux passerelles jusqu'à ce que la négociation réussisse enfin.",
-     "Corriger sur fw-central le réseau distant en 10.22.30.0/24, miroir de rt-site."
-    ]
+     "Redémarrer les deux passerelles jusqu'à ce que la négociation réussisse enfin."
+    ],
+    "rap": "Les sélecteurs de trafic décrivent les réseaux autorisés dans le tunnel, vus de chaque côté."
    },
    {
     "num": "J2-20",
@@ -613,9 +653,10 @@ AC.QUESTIONS = {
     "o": [
      "Le passage en mode transport, qui laisse voir au pare-feu central les adresses d'origine des postes du site distant.",
      "Une clé pré-partagée plus longue et renouvelée chaque mois sur les deux passerelles.",
-     "Un filtrage à la sortie du tunnel n'autorisant que les services nécessaires au laboratoire.",
-     "Un algorithme de chiffrement plus fort entre les deux passerelles du tunnel IPsec."
-    ]
+     "Un algorithme de chiffrement plus fort entre les deux passerelles du tunnel IPsec.",
+     "Un filtrage à la sortie du tunnel n'autorisant que les services nécessaires au laboratoire."
+    ],
+    "rap": "Un tunnel protège le transport. Qui contrôle ce qui en sort ?"
    },
    {
     "num": "J2-21",
@@ -626,7 +667,8 @@ AC.QUESTIONS = {
      "Accepter pour les administrateurs seulement, qui savent reconnaître les sites dangereux.",
      "Refuser sans discussion, car aucune organisation ne peut techniquement autoriser ce réglage.",
      "Accepter, car le chiffrement du tunnel protège aussi le trafic qui sort directement vers Internet."
-    ]
+    ],
+    "rap": "Tunnel partagé : une partie du trafic sort sans passer par l'entreprise. Quel est le besoin réel ?"
    },
    {
     "num": "J2-22",
@@ -634,11 +676,12 @@ AC.QUESTIONS = {
     "q": "Lisez la supervision (fictive). Quel est le premier geste ?",
     "o": [
      "Ignorer, car les données passent dans un tunnel chiffré et sont donc protégées.",
-     "Augmenter le seuil d'alerte pour éviter que ce message ne se reproduise chaque nuit.",
      "Alerter, identifier la machine qui envoie, et vérifier avec le métier ce transfert.",
+     "Augmenter le seuil d'alerte pour éviter que ce message ne se reproduise chaque nuit.",
      "Couper définitivement le tunnel et attendre la réunion hebdomadaire de sécurité."
     ],
-    "code": "02:00-03:00  tunnel central  sortant 41 Go   (moyenne 0,8 Go)\n02:00-03:00  source dominante 10.22.30.44\n02:00-03:00  destination      10.20.20.21\n02:14        compte           maint-imagerie"
+    "code": "02:00-03:00  tunnel central  sortant 41 Go   (moyenne 0,8 Go)\n02:00-03:00  source dominante 10.22.30.44\n02:00-03:00  destination      10.20.20.21\n02:14        compte           maint-imagerie",
+    "rap": "Comparez le volume à l'habitude, puis demandez-vous qui peut confirmer ce transfert."
    }
   ]
  },
@@ -694,9 +737,10 @@ AC.QUESTIONS = {
     "o": [
      "La liste des associations de sécurité affichée par la commande swanctl sur les deux passerelles.",
      "La copie du fichier de règles, commentée ligne par ligne et datée.",
-     "Un essai d'accès interdit qui échoue, et la ligne de refus correspondante dans le journal.",
-     "La capture entre les passerelles, sur laquelle on ne voit que des paquets ESP chiffrés."
-    ]
+     "La capture entre les passerelles, sur laquelle on ne voit que des paquets ESP chiffrés.",
+     "Un essai d'accès interdit qui échoue, et la ligne de refus correspondante dans le journal."
+    ],
+    "rap": "Une configuration décrit une intention. Qu'est-ce qui montre un effet ?"
    },
    {
     "num": "J3-2",
@@ -710,7 +754,8 @@ AC.QUESTIONS = {
      "Le nom des fichiers envoyés."
     ],
     "multi": true,
-    "k": 2
+    "k": 2,
+    "rap": "Distinguez l'enveloppe de la demande et ce qui circule une fois le tunnel ouvert."
    },
    {
     "num": "J3-3",
@@ -724,18 +769,20 @@ AC.QUESTIONS = {
      "Le mot de passe est connu de techniciens et non d'administrateurs de l'hôpital."
     ],
     "multi": true,
-    "k": 3
+    "k": 3,
+    "rap": "Passez l'accès au crible : qui, combien de temps, jusqu'où."
    },
    {
     "num": "J3-4",
     "p": 21,
     "q": "Les soignants reçoivent des notifications de connexion la nuit, et l'un d'eux finit par « Accepter ». Quelle réponse est la meilleure ?",
     "o": [
-     "Couper la session, changer le mot de passe, enquêter, puis exiger une saisie de code affiché.",
      "Bloquer toutes les connexions nocturnes depuis l'extérieur jusqu'à nouvel ordre de la direction générale.",
+     "Couper la session, changer le mot de passe, enquêter, puis exiger une saisie de code affiché.",
      "Rappeler par courriel qu'il faut rester vigilant, sans toucher à la configuration.",
      "Désactiver le second facteur pour les soignants de nuit, qui sont trop sollicités."
-    ]
+    ],
+    "rap": "Quand une demande frauduleuse a été acceptée, l'attaquant est peut-être déjà connecté."
    },
    {
     "num": "J3-5",
@@ -744,20 +791,22 @@ AC.QUESTIONS = {
     "o": [
      "Poste personnel avec antivirus, VPN ouvrant tout le réseau, code par courriel.",
      "Poste fourni, bureau à distance ouvert directement sur Internet, mot de passe long.",
-     "Poste personnel libre, tunnel partagé, mot de passe changé chaque mois.",
-     "Poste fourni, chiffré, tunnel complet, authentification multifacteur."
-    ]
+     "Poste fourni, chiffré, tunnel complet, authentification multifacteur.",
+     "Poste personnel libre, tunnel partagé, mot de passe changé chaque mois."
+    ],
+    "rap": "Vérifiez trois éléments pour chaque proposition : le poste, le chemin, l'identité."
    },
    {
     "num": "J3-6",
     "p": 32,
     "q": "Dans une politique, laquelle de ces règles est vérifiable telle quelle ?",
     "o": [
-     "Les utilisateurs distants font preuve de prudence quand ils se connectent aux outils.",
      "Une session éditeur expire après 4 heures et toute prolongation exige un ticket.",
+     "Les utilisateurs distants font preuve de prudence quand ils se connectent aux outils.",
      "Les accès des prestataires sont sécurisés conformément à l'état de l'art du moment.",
      "Les connexions à risque sont surveillées attentivement par les équipes concernées."
-    ]
+    ],
+    "rap": "Cherchez un nombre, un moyen ou une trace."
    },
    {
     "num": "J3-7",
@@ -771,7 +820,8 @@ AC.QUESTIONS = {
      "Demander au médecin de changer lui-même son mot de passe dès son retour."
     ],
     "multi": true,
-    "k": 2
+    "k": 2,
+    "rap": "Pensez aux heures qui suivent la perte, et aux données restées sur le disque."
    },
    {
     "num": "J3-8",
@@ -779,10 +829,11 @@ AC.QUESTIONS = {
     "q": "Un technicien a quitté l'éditeur il y a six mois. Son compte VPN nominatif fonctionne encore. Quelle action traite la cause, pas seulement le cas ?",
     "o": [
      "Créer un compte commun à l'éditeur, plus simple à fermer en fin de contrat.",
-     "Prévoir au contrat la déclaration des départs, une expiration par défaut et une revue.",
      "Imposer à tous les prestataires de changer leur mot de passe chaque mois.",
+     "Prévoir au contrat la déclaration des départs, une expiration par défaut et une revue.",
      "Désactiver ce compte aujourd'hui et archiver la demande de fermeture dans la messagerie du service informatique."
-    ]
+    ],
+    "rap": "Séparez la correction du cas présent et ce qui évitera le suivant."
    },
    {
     "num": "J3-9",
@@ -796,7 +847,8 @@ AC.QUESTIONS = {
     ],
     "code": "02:11:05 vpn m.duval ECHEC 198.51.100.77  (x 38 en 4 min)\n02:15:40 vpn m.duval SUCCES 198.51.100.77\n02:16:02 vpn m.duval SUCCES 203.0.113.20   (session ouverte)\n08:12:00 vpn a.petit SUCCES 198.51.100.25",
     "multi": true,
-    "k": 2
+    "k": 2,
+    "rap": "Comparez les heures, les adresses et la suite échec puis succès."
    },
    {
     "num": "J3-10",
@@ -807,7 +859,8 @@ AC.QUESTIONS = {
      "Éteindre le serveur sur le champ, pour être certain que l'attaquant perde tout accès.",
      "Attendre la fin de la session pour observer tout ce que fait la personne.",
      "Couper la session au bastion et bloquer le compte, puis préserver les journaux."
-    ]
+    ],
+    "rap": "Tant que la session est ouverte, l'intrus peut agir. Pensez aussi à ce qui servira de preuve."
    },
    {
     "num": "J3-11",
@@ -821,7 +874,8 @@ AC.QUESTIONS = {
      "La destination IP d'un flux sortant chiffré."
     ],
     "multi": true,
-    "k": 2
+    "k": 2,
+    "rap": "Pour chaque activité : le trafic passe-t-il devant la sonde, et est-il lisible ?"
    },
    {
     "num": "J3-12",
@@ -832,7 +886,8 @@ AC.QUESTIONS = {
      "Elle fonctionne normalement, car les variables ne servent qu'à la documentation.",
      "Suricata détecte l'incohérence au démarrage et corrige la variable de lui-même.",
      "La règle alerte deux fois plus, car tous les réseaux sont désormais considérés comme externes."
-    ]
+    ],
+    "rap": "HOME_NET doit décrire vos vrais réseaux. Que se passe-t-il si aucun paquet n'y correspond ?"
    },
    {
     "num": "J3-13",
@@ -840,11 +895,12 @@ AC.QUESTIONS = {
     "q": "Que détecte cette règle (fictive) ?",
     "o": [
      "Une connexion chiffrée vers l'interface d'administration du portail, contenu compris.",
-     "Toute page dont l'adresse contient « admin », demandée par un serveur interne de l'hôpital vers un site situé sur Internet.",
      "Une demande HTTP venant de l'extérieur vers un serveur protégé, dont l'adresse contient /admin.",
+     "Toute page dont l'adresse contient « admin », demandée par un serveur interne de l'hôpital vers un site situé sur Internet.",
      "Le blocage immédiat de toute tentative d'accès à la page d'administration."
     ],
-    "code": "alert http $EXTERNAL_NET any -> $HOME_NET any\n(msg:\"Acces admin depuis l'exterieur\";\n flow:established,to_server;\n http.uri; content:\"/admin\"; nocase;\n sid:1000003; rev:1;)"
+    "code": "alert http $EXTERNAL_NET any -> $HOME_NET any\n(msg:\"Acces admin depuis l'exterieur\";\n flow:established,to_server;\n http.uri; content:\"/admin\"; nocase;\n sid:1000003; rev:1;)",
+    "rap": "Lisez dans l'ordre : l'action, le sens de la flèche, puis le motif cherché."
    },
    {
     "num": "J3-14",
@@ -855,7 +911,8 @@ AC.QUESTIONS = {
      "alert udp 10.20.70.0/24 any -> 10.20.20.11 445 (msg:\"Invite vers AD en datagrammes\"; sid:1000010;)",
      "drop tcp any any -> any 445 (msg:\"Tout acces au port 445 du reseau\"; flags:S; sid:1000010;)",
      "alert tcp 10.20.70.0/24 any -> 10.20.20.11 445 (msg:\"Invite vers AD\"; flags:S; sid:1000010;)"
-    ]
+    ],
+    "rap": "Traduisez la phrase de la politique : qui, vers quoi, dans quel sens, quel protocole."
    },
    {
     "num": "J3-15",
@@ -866,7 +923,8 @@ AC.QUESTIONS = {
      "Créer une exception limitée à cette source et à cette activité, datée et justifiée.",
      "Désactiver la règle de balayage pour tout le réseau, puisqu'elle produit du bruit chaque nuit.",
      "Bloquer le serveur de supervision, dont le comportement ressemble à celui d'un attaquant."
-    ]
+    ],
+    "rap": "Une alerte habituelle peut cacher une vraie attaque. Quelle est la plus petite exception utile ?"
    },
    {
     "num": "J3-16",
@@ -880,18 +938,20 @@ AC.QUESTIONS = {
      "La collecte de tout ce qui est possible, gardé sans limite de durée."
     ],
     "multi": true,
-    "k": 3
+    "k": 3,
+    "rap": "Imaginez l'enquête trois mois plus tard : de quoi aurez-vous besoin ?"
    },
    {
     "num": "J3-17",
     "p": 86,
     "q": "La direction demande d'activer le mode blocage dès demain. Quelle réponse est la plus professionnelle ?",
     "o": [
-     "Bloquer d'abord quelques règles éprouvées, avec retour arrière et suivi.",
      "Refuser définitivement, puisqu'une sonde ne doit jamais bloquer le trafic d'un hôpital.",
      "Accepter immédiatement, car bloquer est toujours plus sûr que d'observer une attaque.",
+     "Bloquer d'abord quelques règles éprouvées, avec retour arrière et suivi.",
      "Activer le blocage de toutes les signatures publiques, les plus complètes disponibles."
-    ]
+    ],
+    "rap": "Une sonde qui se trompe en détection fait du bruit. Que fait-elle en blocage ?"
    },
    {
     "num": "J3-18",
@@ -905,7 +965,8 @@ AC.QUESTIONS = {
      "L'absence de toute alerte sur ce serveur depuis la mise en service."
     ],
     "multi": true,
-    "k": 2
+    "k": 2,
+    "rap": "Séparez ce que vous avez écrit, ce que vous avez constaté, et ce que vous supposez."
    }
   ]
  }

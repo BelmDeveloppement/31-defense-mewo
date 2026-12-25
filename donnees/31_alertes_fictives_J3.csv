@@ -1,0 +1,10 @@
+﻿# Données fictives - © 2026 SAS BELM DEVELOPPEMENT. Tous droits réservés.
+alerte;heure;source;destination;port;sid;message
+A1;02:14;10.20.20.31;203.0.113.66;8443;1000001;Base vers Internet
+A2;09:30;10.20.70.12;10.20.20.11;445;1000010;Invité vers annuaire
+A3;01:00;10.20.20.42;10.20.20.0/24;multiple;1000030;Balayage (serveur de supervision)
+A4;23:00;10.20.20.22;10.20.90.10;8000;1000031;Transfert volumineux (serveur d'application vers sauvegarde)
+A5;11:47;198.51.100.90;10.20.80.20;443;1000003;Accès /admin, réponse 403
+A6;03:05;198.51.100.77;10.20.10.5;443;1000032;Rafale d'échecs au bastion
+A7;03:09;10.20.50.8;203.0.113.90;443;1000033;Équipement biomédical vers l'extérieur
+A8;14:20;10.22.30.44;10.20.20.21;443;1000034;Volume inhabituel depuis le Centre d'imagerie

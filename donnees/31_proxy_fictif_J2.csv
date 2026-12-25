@@ -1,0 +1,14 @@
+﻿# Données fictives - © 2026 SAS BELM DEVELOPPEMENT. Tous droits réservés.
+source;destination;port;nombre;observation
+10.20.30.10;labo.editeur.example;443;310;Résultats d'analyses
+10.20.30.14;labo.editeur.example;443;205;Résultats d'analyses
+10.20.40.77;maj-rapide.example;443;1440;Toutes les 60 secondes
+10.20.40.12;hamecon.example;443;3;Après réception d'un courriel
+10.20.20.31;depot.partage.example;443;5;Base de données, la nuit
+10.20.20.21;api.sms.example;443;890;Rappels aux patients
+10.20.20.22;api.sms.example;443;874;Rappels aux patients
+10.20.30.22;198.51.100.200;8080;60;Accès direct, sans proxy
+10.20.20.11;maj.systeme.example;443;40;Mises à jour
+10.20.40.21;rh.service.example;443;120;Application RH hébergée
+10.20.50.8;203.0.113.90;443;12;Équipement biomédical, sans proxy
+10.20.40.77;depot.partage.example;443;2;Poste déjà repéré

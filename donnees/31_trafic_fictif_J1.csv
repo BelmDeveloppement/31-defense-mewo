@@ -1,0 +1,26 @@
+﻿ligne;source;destination;protocole;port;nombre_connexions;observation
+L1;198.51.100.25;10.20.80.20;TCP;443;1240;Portail
+L2;10.20.80.20;10.20.20.21;TCP;443;1190;Répartiteur vers application
+L3;10.20.80.20;10.20.20.22;TCP;443;1175;Répartiteur vers application
+L4;10.20.20.21;10.20.20.31;TCP;5432;3020;Application vers base
+L5;10.20.20.22;10.20.20.32;TCP;5432;2890;Application vers base
+L6;10.20.20.21;10.20.20.35;TCP;27017;5110;Mesures des capteurs
+L7;10.20.30.15;10.20.80.20;TCP;443;310;Soignant
+L8;10.20.30.15;10.20.80.20;TCP;80;44;Soignant en clair
+L9;10.20.30.22;10.20.20.11;TCP;445;120;Soignant vers annuaire : partages
+L10;10.20.20.22;10.20.90.10;TCP;8000;12;Sauvegarde
+L11;10.20.20.31;10.20.90.10;TCP;8000;4;Sauvegarde
+L12;10.20.10.10;10.20.20.31;TCP;22;9;Administration
+L13;10.20.40.77;10.20.10.5;TCP;22;6;Poste administratif vers bastion
+L14;10.20.40.77;10.20.20.31;TCP;5432;38;Poste administratif vers base
+L15;10.20.40.77;203.0.113.66;TCP;8443;21;Vers une adresse inconnue
+L16;10.20.50.8;203.0.113.90;TCP;443;96;Biomédical vers l'extérieur
+L17;10.20.70.12;198.51.100.200;TCP;443;2210;Invité vers Internet
+L18;10.20.70.12;10.20.20.11;TCP;445;18;Invité vers annuaire
+L19;10.20.70.31;10.20.80.20;TCP;443;27;Invité vers portail
+L20;10.20.20.31;203.0.113.66;TCP;8443;7;Base vers l'extérieur
+L21;10.20.80.20;10.20.20.31;TCP;5432;3;DMZ vers base
+L22;198.51.100.77;203.0.113.10;TCP;22;412;Internet vers adresse publique
+L23;198.51.100.77;203.0.113.10;TCP;3389;388;Internet vers adresse publique
+L24;10.20.30.41;10.20.90.10;TCP;22;2;Soignant vers sauvegarde
+# Données fictives - © 2026 SAS BELM DEVELOPPEMENT. Tous droits réservés.

@@ -18,7 +18,7 @@
   const PUB = ENV.clesPubliques(AC.CLES.pub);
   let PRIVE = null, CLE = null, codeJeu = '';                                            // clé privée et corrigés : seulement avec le code
   const relay = sid.length >= 6 ? new AC.Relay(undefined, sid) : null;
-  const tF = f => 'ac' + sid + 'f' + f;                                    // un sujet de relais par fichier livré
+  const tF = f => 'ac' + sid + 'f' + f + 'x';                        // un sujet de relais par fichier ; finale fixe, car le relais ne garde qu'un message d'un sujet finissant par « s »
   const ACK_MS = 30000, DEPART = Date.now();
   const maintenant = () => { const d = new Date(), z = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`; };
   const jourISO = () => maintenant().slice(0, 10);
@@ -35,15 +35,16 @@
   const cellules = (tr, t) => t.forEach(v => { const td = document.createElement('td'); if (v instanceof Node) td.appendChild(v); else td.textContent = v; tr.appendChild(td); });
   const bouton = (t, f, second) => { const b = document.createElement('button'); b.className = 'action' + (second ? ' second' : ''); b.textContent = t; b.onclick = f; return b; };
 
-  const lv = (id, exercice, titre, chapitre, item, consigne, nomFichier) => ({ id, exercice, titre, chapitre, item, consigne, nomFichier, modeleUrl: 'modeles/' + nomFichier });
+  // Titre, chapitre, item et consigne : repris mot pour mot des pages « Livrable n · à déposer » des PowerPoint et des modèles Word.
+  const lv = (id, exercice, titre, chapitre, item, consigne, nomFichier, donnees) => ({ id, exercice, titre, chapitre, item, consigne, nomFichier, donnees, modeleUrl: 'modeles/' + nomFichier });
   const LIVRABLES_TOUS = [
-    lv('ex1', 1, 'Matrice des flux', 'Chapitre 1', 'C18.1', 'Les flux nécessaires entre zones, avec leur justification et la règle par défaut.', '31_Livrable1_modele.docx'),
-    lv('ex2', 2, 'Politique de filtrage', 'Chapitre 2', 'C18.2', 'Les règles de fw-central, ordonnées, testées et justifiées.', '31_Livrable2_modele.docx'),
-    lv('ex3', 3, 'Proxy et relais', 'Chapitre 3', 'C18.1 et C18.2', 'La politique du proxy sortant et du proxy inverse.', '31_Livrable3_modele.docx'),
-    lv('ex4', 4, 'Tunnel VPN', 'Chapitre 4', 'C18.2', 'La configuration du tunnel site à site et son filtrage.', '31_Livrable4_modele.docx'),
-    lv('ex5', 5, 'Accès à distance', 'Chapitre 5', 'C18.1', 'Les accès des télétravailleurs et des prestataires.', '31_Livrable5_modele.docx'),
-    lv('ex6', 6, 'Détection et alertes', 'Chapitre 6', 'C18.3', 'La sonde, ses règles, le tri des alertes et la conduite à tenir.', '31_Livrable6_modele.docx'),
-    lv('dossier', 7, 'Dossier final', 'Jour 3', 'C18.1, C18.2 et C18.3', 'Le dossier de défense périmétrique de TéléSuivi : seul livrable noté.', '31_Dossier_final_modele.docx'),
+    lv('ex1', 1, 'Rapport synthétique sur les enjeux de la défense périmétrique', 'Introduction aux défenses périmétriques', 'Étude de cas sur l\'importance de la défense périmétrique', 'Rédiger un rapport synthétique sur les enjeux, les menaces bloquées, les avantages et inconvénients des approches, et conclure par une recommandation.', '31_Livrable1_modele.docx'),
+    lv('ex2', 2, 'Jeu de règles de pare-feu de NOVARIA Hospital', 'Pare-feu (Firewall)', 'Gestion des règles de pare-feu', 'À partir du jeu de trafic fictif, élaborer un jeu de règles pour bloquer ou autoriser le trafic selon les critères imposés, et le prouver par des tests.', '31_Livrable2_modele.docx', '31_trafic_fictif_J1.csv'),
+    lv('ex3', 3, 'Filtres de paquets et proxy de NOVARIA Hospital', 'Filtres de paquets et Proxy', 'Mise en place et configuration des filtres de paquets', 'Configurer filtres et proxy pour bloquer le trafic malveillant fictif tout en autorisant le trafic légitime, et le prouver.', '31_Livrable3_modele.docx', '31_proxy_fictif_J2.csv'),
+    lv('ex4', 4, 'VPN entre le site central et le Centre d\'imagerie', 'VPN (Virtual Private Network)', 'Configuration d\'un VPN', 'Configurer un VPN entre les deux sites, filtrer à la sortie, prouver confidentialité et intégrité, prévoir la surveillance.', '31_Livrable4_modele.docx'),
+    lv('ex5', 5, 'Politique de sécurité des accès distants', 'Sécurisation des accès distants', 'Politiques de sécurité pour les accès distants', 'Rédiger la politique des trois profils, ses règles techniques, sa surveillance et la réaction aux anomalies.', '31_Livrable5_modele.docx'),
+    lv('ex6', 6, 'Règles de détection et analyse des alertes', 'Complément C18 · Détection des intrusions', 'Surveillance et détection', 'Placer la sonde, écrire trois règles, trier les huit alertes et prouver.', '31_Livrable6_modele.docx', '31_alertes_fictives_J3.csv'),
+    lv('dossier', 7, 'Dossier de protection et de détection', 'Module FM04 Défenses périmétriques', 'Dossier final noté', 'Réunir les livrables 2 à 6, corrigés, avec un résumé pour la direction. C\'est le seul livrable noté.', '31_Dossier_final_modele.docx'),
   ];
   const nomEx = l => l.id === 'dossier' ? 'Dossier final' : 'Exercice ' + l.exercice;
   const duJour = LIVRABLES_TOUS.filter(l => Object.values(JOUR.pages).includes(l.id) || (l.id === 'dossier' && sid.endsWith('J3')));
@@ -154,6 +155,8 @@
       b.append(a, m, x); b.className = juste ? 'bonne' : mien ? (corrige ? 'fausse' : 'choisi') : ''; b.setAttribute('aria-pressed', mien);
       b.disabled = ferme || APERCU; b.onclick = () => d.multi ? cocher(q, i) : repondre(q, i); return b;
     }));
+    el('btn-rappel').hidden = ferme || !d.rap; el('btn-rappel').setAttribute('aria-expanded', rappelQ === q);
+    el('texte-rappel').hidden = ferme || rappelQ !== q; dire('texte-rappel', 'Rappel : ' + (d.rap || ''));
     const v = el('btn-valider'); v.hidden = !d.multi || ferme; v.disabled = APERCU || !brouillons.has(q) || !brouillons.get(q).length;
     v.onclick = () => { const c = (brouillons.get(q) || []).slice().sort(); brouillons.delete(q); if (c.length) repondre(q, c); };
     const n = liste(r && r.r).filter(i => bonnes.includes(LT[i])).length, solution = bonnes.length > 1 ? `Les bonnes réponses sont ${bonnes.join(', ')}.` : `La bonne réponse est ${bonnes[0]}.`;
@@ -167,6 +170,9 @@
     if (corrige) s += ' L\'explication est sur la page projetée.';
     dire('statut-reponse', APERCU ? 'Lecture seule.' : s);
   }
+  // Rappel : une piste de cours, jamais la réponse. Sans objet pendant le test final (règle 33).
+  let rappelQ = '';
+  el('btn-rappel').onclick = () => { if (!vue || !vue.q) return; rappelQ = rappelQ === vue.q ? '' : vue.q; afficher(); };
   function cocher(q, i) {
     if (APERCU) return;
     const d = QS.get(q), c = (brouillons.has(q) ? brouillons.get(q) : liste(moi.rep[q] && moi.rep[q].r)).slice(), p = c.indexOf(i);
@@ -188,7 +194,7 @@
   // ---- test final (règle 33) : à son rythme, retour possible, validation définitive ----
   let banque = null, choixTest = null, numTest = 0, chargement = null;
   const testVisible = () => !!(etatTour && etatTour.test && (etatTour.test.e === 'ouvert' || (moi.test && moi.test.g === etatTour.test.g)) && !(etatTour.test.e === 'clos' && vue && vue.t > etatTour.test.t));
-  const chargerBanque = () => chargement = chargement || fetch('banque-31.json').then(r => { if (!r.ok) throw 0; return r.json(); }).then(b => banque = TF.depaqueter(b)).catch(() => { chargement = null; });
+  const chargerBanque = () => chargement = chargement || fetch('banque-31.json?v=2').then(r => { if (!r.ok) throw 0; return r.json(); }).then(b => banque = TF.depaqueter(b)).catch(() => { chargement = null; });
   function afficherTest() {
     const T = etatTour.test, id = APERCU ? 'apercu' : monPublic, msg = t => dire('test-message', t);
     const vide = t => { dire('test-etat', t); dire('test-enonce', ''); msg(''); el('test-grille').replaceChildren(); el('test-choix').replaceChildren(); ['test-prec', 'test-suiv', 'test-valider'].forEach(i => { el(i).hidden = true; }); };
@@ -230,8 +236,9 @@
     const l = LIVRABLES.get(id);
     if (!l || (livrableCourant && livrableCourant.id === id)) return;       // même page rejouée : ne rien effacer
     livrableCourant = l; el('choix-livrable').value = id; el('fichier').value = '';
-    dire('titre-livrable', `${nomEx(l)} : ${l.titre}`); dire('consigne-livrable', `${l.consigne} ${l.chapitre} · ${l.item}.`);
+    dire('titre-livrable', `${nomEx(l)} : ${l.titre}`); dire('consigne-livrable', l.consigne); dire('cadre-livrable', `Chapitre : ${l.chapitre}. Item : ${l.item}. Compétence C18.`);
     const a = el('lien-modele'); a.href = l.modeleUrl; a.setAttribute('download', l.nomFichier);
+    const f = el('lien-donnees'); f.hidden = !l.donnees; if (l.donnees) { f.href = 'donnees/' + l.donnees; f.setAttribute('download', l.donnees); }
     const recu = moi.envoyes.includes(id);
     dire('statut-modele', ''); dire('nom-final', ''); dire('statut-envoi', recu ? '✓ Livrable reçu par votre enseignant. Envoi définitif.' : '');
     el('btn-envoyer').disabled = true; el('repli').hidden = true; el('fichier').disabled = recu || APERCU;
@@ -241,11 +248,14 @@
     if (livrableCourant) versTour({ k: 'dl', id: livrableCourant.id });
     dire('statut-modele', '✓ Modèle téléchargé');
   };
+  el('lien-donnees').onclick = e => { if (APERCU) return e.preventDefault(); dire('statut-modele', '✓ Fichier de données téléchargé'); };
+  const TROP = 450 * 1024;                                                 // le relais garde 900 000 caractères par fichier
   const nomFinal = f => L.nomFichierEnvoi({ nom: moi.nom, prenom: moi.prenom, jeu: JEU, livrable: livrableCourant.id, date: maintenant(), nomOriginal: f.name });
   el('fichier').onchange = e => {
     const f = e.target.files[0], l = livrableCourant;
-    dire('nom-final', f && l ? 'Nom envoyé : ' + nomFinal(f) : '');
-    el('btn-envoyer').disabled = !(f && l && !moi.envoyes.includes(l.id));
+    const gros = f && f.size > TROP;
+    dire('nom-final', gros ? `✗ Fichier trop lourd : ${Math.round(f.size / 1024)} Ko, 450 Ko au plus. Réduisez ou retirez les images, puis recommencez.` : f && l ? 'Nom envoyé : ' + nomFinal(f) : '');
+    el('btn-envoyer').disabled = !(f && !gros && l && !moi.envoyes.includes(l.id));
   };
   el('btn-envoyer').onclick = async () => {
     const l = livrableCourant, f = el('fichier').files[0];
@@ -417,7 +427,7 @@
     if (cleTest) return true;
     try {
       await chargerBanque();
-      await new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'banque-31-cles.js?v=1'; s.onload = ok; s.onerror = ko; document.head.append(s); });
+      await new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'banque-31-cles.js?v=2'; s.onload = ok; s.onerror = ko; document.head.append(s); });
       cleTest = await AC.CHIFFREMENT.dechiffrer(codeJeu, AC.ENC_TEST); return !!banque;
     } catch (e) { cleTest = null; return false; }
   }

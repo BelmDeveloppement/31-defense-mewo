@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JOUEUR · Jeu 31 Défense</title>
-<link rel="stylesheet" href="style-31.css?v=1">
+<link rel="stylesheet" href="style-31.css?v=2">
 </head>
 <body>
 <div id="bandeau-apercu" hidden></div>
@@ -51,16 +51,18 @@
       <pre class="code" id="code" hidden></pre>
       <p id="mode-reponse"></p>
       <div class="choix" id="choix"></div>
-      <p><button class="action" id="btn-valider" hidden>Valider mes réponses</button></p>
+      <div class="ligne"><button class="action" id="btn-valider" hidden>Valider mes réponses</button> <button class="action second" id="btn-rappel" aria-controls="texte-rappel" aria-expanded="false">Rappel</button></div>
+      <p class="avis" id="texte-rappel" hidden></p>
       <p class="statut" id="statut-reponse" role="status"></p>
     </section>
 
     <section class="carte" id="p-livrable" hidden>
       <h2 id="titre-livrable"></h2>
       <p id="consigne-livrable"></p>
-      <p><a id="lien-modele" class="action" download>1. Télécharger le modèle</a></p>
+      <p class="statut" id="cadre-livrable"></p>
+      <div class="ligne"><a id="lien-modele" class="action" download>1. Télécharger le modèle</a> <a id="lien-donnees" class="action second" download hidden>Télécharger le fichier de données</a></div>
       <p class="statut" id="statut-modele"></p>
-      <label for="fichier">2. Choisir le fichier rempli (.docx)</label>
+      <label for="fichier">2. Choisir le fichier rempli (.docx, 450 Ko au plus)</label>
       <input id="fichier" type="file" accept=".docx">
       <p id="nom-final"></p>
       <p><button class="action" id="btn-envoyer" disabled>3. Envoyer mon livrable</button></p>
@@ -206,23 +208,23 @@
 <footer>© 2026 SAS BELM DEVELOPPEMENT. Tous droits réservés. Source : production de l'auteur.</footer>
 
 <script>var AC = {};   // requis par le moteur commun avant son chargement</script>
-<script src="moteur/transport/relais.js?v=1"></script>
-<script src="moteur/moteur/classement.js?v=1"></script>
-<script src="moteur/moteur/points-cours.js?v=1"></script>
-<script src="moteur/moteur/seance-cours.js?v=1"></script>
-<script src="moteur/moteur/test-final.js?v=1"></script>
-<script src="moteur/moteur/bilan-test.js?v=1"></script>
-<script src="moteur/moteur/livrables.js?v=1"></script>
-<script src="moteur/moteur/export.js?v=1"></script>
-<script src="moteur/moteur/signalements.js?v=1"></script>
-<script src="moteur/moteur/apercu.js?v=1"></script>
-<script src="moteur/moteur/voyant.js?v=1"></script>
-<script src="moteur/moteur/chiffrement.js?v=1"></script>
-<script src="moteur/moteur/enveloppe.js?v=1"></script>
-<script src="cles-tour.js?v=1"></script>
-<script src="questions-31.js?v=1"></script>
-<script src="corriges-31.js?v=1"></script>
+<script src="moteur/transport/relais.js?v=2"></script>
+<script src="moteur/moteur/classement.js?v=2"></script>
+<script src="moteur/moteur/points-cours.js?v=2"></script>
+<script src="moteur/moteur/seance-cours.js?v=2"></script>
+<script src="moteur/moteur/test-final.js?v=2"></script>
+<script src="moteur/moteur/bilan-test.js?v=2"></script>
+<script src="moteur/moteur/livrables.js?v=2"></script>
+<script src="moteur/moteur/export.js?v=2"></script>
+<script src="moteur/moteur/signalements.js?v=2"></script>
+<script src="moteur/moteur/apercu.js?v=2"></script>
+<script src="moteur/moteur/voyant.js?v=2"></script>
+<script src="moteur/moteur/chiffrement.js?v=2"></script>
+<script src="moteur/moteur/enveloppe.js?v=2"></script>
+<script src="cles-tour.js?v=2"></script>
+<script src="questions-31.js?v=2"></script>
+<script src="corriges-31.js?v=2"></script>
 <script src="config-seance.js" onerror="window.CONFIG_SEANCE = {}"></script>
-<script src="app-31.js?v=1"></script>
+<script src="app-31.js?v=2"></script>
 </body>
 </html>
